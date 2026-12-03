@@ -1,4 +1,5 @@
 <script setup>
+import JournalWordmark from '../components/JournalWordmark.vue';
 import {assetUrl} from '../api/assetUrl.js';
 function openMenu(event){if(window.matchMedia('(hover: hover)').matches)event.currentTarget.open=true;}
 function closeMenu(event){const menu=event.currentTarget;menu.open=false;if(event.type==='keydown')menu.querySelector('summary')?.focus();}
@@ -6,7 +7,10 @@ function closeMenu(event){const menu=event.currentTarget;menu.open=false;if(even
 <template><header class="site-header">
       <div class="nav-shell">
         <RouterLink class="brand" aria-label="IJICS home" to="/#home">
-          <img class="brand-logo" width="640" height="581" alt="IJICS" :src="assetUrl(&quot;/assets/ijics-header-psd.png?v=2&quot;)">
+          <span class="brand-logo header-lockup" aria-hidden="true">
+            <img :src="assetUrl('/assets/ijics-circle-mark-four.svg')" alt="">
+            <JournalWordmark />
+          </span>
           <span class="brand-name">The International Journal of <br>Intelligent Control and Systems</span>
         </RouterLink>
         <nav class="section-shortcuts" aria-label="Primary navigation">
@@ -42,3 +46,14 @@ function closeMenu(event){const menu=event.currentTarget;menu.open=false;if(even
       </div>
 
     </header></template>
+
+<style scoped>
+.site-header .header-lockup {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  color: #062748;
+  font-size: 20px;
+}
+.header-lockup img { width: 72%; display: block; }
+</style>

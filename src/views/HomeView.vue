@@ -1,4 +1,6 @@
 <script setup>
+import {foundingYear} from '../data/journal.js';
+import JournalWordmark from '../components/JournalWordmark.vue';
 import {ref,computed,onMounted,onUnmounted} from 'vue';
 import {useFeatureCarousel} from '../composables/useFeatureCarousel.js';
 import ArticleList from '../components/ArticleList.vue';
@@ -26,7 +28,7 @@ let controller;onMounted(()=>{if(import.meta.env.VITE_API_BASE){controller=new A
                       <aside class="feature-identity" aria-label="IJICS journal identity">
                         <div class="feature-identity-brand" role="img" aria-label="IJICS, The International Journal of Intelligent Control and Systems">
                           <span class="feature-identity-circles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                          <strong class="feature-identity-wordmark" aria-hidden="true">IJICS</strong>
+                          <JournalWordmark class="feature-identity-wordmark" />
                           <span class="feature-identity-title-cn" aria-hidden="true" lang="zh-CN">国际智能控制与系统学报（英文）</span>
                           <span class="feature-identity-title-en" aria-hidden="true">The International Journal of<br><b>Intelligent Control and Systems</b></span>
                         </div>
@@ -34,8 +36,10 @@ let controller;onMounted(()=>{if(import.meta.env.VITE_API_BASE){controller=new A
                       </aside>
                       <div class="feature-page feature-page-journal">
                         <div class="feature-journal-main feature-journal-latest">
-                          <h1 class="visually-hidden" id="reader-title">The International Journal of Intelligent Control and Systems</h1>
-                          <h2 class="feature-overview-title">Journal Overview</h2>
+                          <div class="journal-heading">
+                            <h1 class="feature-overview-title" id="reader-title">The first journal on Intelligent Control and Systems</h1>
+                            <p class="journal-founding">Founded in {{ foundingYear }}</p>
+                          </div>
                           <p class="feature-journal-introduction">
                             IJICS is an international, peer-reviewed journal publishing original research, reviews,
                             communications, and scholarly perspectives in intelligent control and systems.
@@ -64,7 +68,7 @@ let controller;onMounted(()=>{if(import.meta.env.VITE_API_BASE){controller=new A
                       <aside class="feature-identity" aria-label="IJICS journal identity">
                         <div class="feature-identity-brand" role="img" aria-label="IJICS, The International Journal of Intelligent Control and Systems">
                           <span class="feature-identity-circles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                          <strong class="feature-identity-wordmark" aria-hidden="true">IJICS</strong>
+                          <JournalWordmark class="feature-identity-wordmark" />
                           <span class="feature-identity-title-cn" aria-hidden="true" lang="zh-CN">国际智能控制与系统学报（英文）</span>
                           <span class="feature-identity-title-en" aria-hidden="true">The International Journal of<br><b>Intelligent Control and Systems</b></span>
                         </div>
@@ -90,7 +94,7 @@ let controller;onMounted(()=>{if(import.meta.env.VITE_API_BASE){controller=new A
                           <div><dt>Frequency</dt><dd>Quarterly</dd></div>
                           <div><dt>ISSN</dt><dd>0218-7965</dd></div>
                           <div><dt>CN</dt><dd>10-1942/TP</dd></div>
-                          <div><dt>Established</dt><dd>1993</dd></div>
+                          <div><dt>Founded</dt><dd>{{ foundingYear }}</dd></div>
                           <div><dt>Society</dt><dd>CAA</dd></div>
                         </dl>
                       </div>

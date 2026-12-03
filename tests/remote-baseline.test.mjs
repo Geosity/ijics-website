@@ -1,2 +1,26 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {execFileSync} from 'node:child_process';
-test('Vue shell preserves the checked-out repository styles and current header asset',async()=>{for(const file of ['styles.css','home-hero.css']){const original=execFileSync('git',['show','HEAD:demo/'+file],{encoding:'utf8'}).replaceAll('./assets/','/assets/');assert.equal(await fs.readFile('src/styles/'+(file==='styles.css'?'legacy.css':file),'utf8'),original,`styles from HEAD ${file}`);}const header=await fs.readFile('src/components/SiteHeader.vue','utf8');assert.match(header,/ijics-header-psd\.png/);assert.doesNotMatch(header,/brand-wordmark/);assert.match(await fs.readFile('src/main.js','utf8'),/home-hero\.css/);});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {load} from 'cheerio';
+
+test('Vue shell preserves the general journal stylesheet', async () => {
+  const baseline = await fs.readFile('demo/styles.css', 'utf8');
+  assert.equal(await fs.readFile('src/styles/legacy.css', 'utf8'), baseline.replaceAll('./assets/', '/assets/'));
+  assert.match(await fs.readFile('src/main.js', 'utf8'), /home-hero\.css/);
+});
+
+test('homepage presents the founding year below its headline and emphasizes ICS', async () => {
+  const $ = load(await fs.readFile('dist/index.html', 'utf8'));
+  const heading = $('h1');
+  assert.equal(heading.length, 1);
+  assert.equal(heading.text(), 'The first journal on Intelligent Control and Systems');
+  assert.equal(heading.next().text(), 'Founded in 1995');
+  for (const selector of ['.header-lockup .journal-wordmark', '.feature-identity-wordmark']) {
+    const marks = $(selector);
+    assert.ok(marks.length);
+    for (const mark of marks) {
+      assert.ok($(mark).is('img'));
+      assert.ok($(mark).attr('src').endsWith('/assets/ijics-overlap.png'));
+    }
+  }
+});

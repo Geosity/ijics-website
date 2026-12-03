@@ -58,12 +58,18 @@ body:has(.home-band) .feature-page-journal {
   gap: 0 26px;
 }
 .feature-journal-main.feature-journal-latest { display: contents; }
+.journal-heading { grid-column: 1; grid-row: 1; }
+.journal-heading .journal-founding {
+  margin: 10px 0 0;
+  color: #32516a;
+  font: 600 16px/1.4 Arial, sans-serif;
+}
 body:has(.home-band) .feature-page .feature-overview-title {
-  grid-column: 1;
-  grid-row: 1;
+  margin: 0;
+  text-wrap: balance;
   max-width: none;
-  font-size: clamp(24px, 2.5vw, 34px) !important;
-  line-height: 1.15 !important;
+  font-size: clamp(29px, 3.2vw, 46px) !important;
+  line-height: 1.12 !important;
 }
 body:has(.home-band) .feature-page .feature-journal-introduction {
   grid-column: 1;
@@ -136,7 +142,7 @@ body:has(.home-band) .feature-page-scope .feature-scope-intro { font-size: 14px 
   body:has(.home-band) .feature-identity > a { width: 210px; margin: 0; }
   body:has(.home-band) .feature-page { padding: 24px 20px 52px; }
   body:has(.home-band) .feature-page-journal { grid-template-columns: minmax(0, 1fr) 100px; gap: 0 14px; }
-  body:has(.home-band) .feature-page .feature-overview-title { grid-column: 1 / -1; }
+  .journal-heading { grid-column: 1 / -1; }
   body:has(.home-band) .feature-page .feature-journal-introduction { grid-column: 1; font-size: 13px !important; }
   .feature-page .latest-cover { grid-row: 2; margin-top: 16px; }
   .latest-issue-facts { grid-column: 1 / -1; }
