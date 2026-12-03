@@ -24,3 +24,14 @@ test('homepage presents the founding year below its headline and emphasizes ICS'
     }
   }
 });
+
+test('published stylesheet matches the prerendered wordmark', async () => {
+  const $ = load(await fs.readFile('dist/index.html', 'utf8'));
+  const file = $('link[rel="stylesheet"]').attr('href').split('/').pop();
+  const css = await fs.readFile('dist/assets/' + file, 'utf8');
+  const scope = css.match(/img\.journal-wordmark\[(data-v-[\da-f]+)\]/)?.[1];
+  assert.ok(scope, 'wordmark sizing rule exists');
+  for (const img of $('.journal-wordmark')) {
+    assert.ok(Object.hasOwn(img.attribs, scope), 'sizing rule applies before hydration');
+  }
+});
