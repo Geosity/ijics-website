@@ -230,3 +230,37 @@ body:has(.home-band) .banner-cover-story h2 {
   font: inherit;
   letter-spacing: inherit;
 }
+
+/* Keep the two editorial panels aligned with the available slide height. */
+body:has(.home-band) .feature-page-journal,
+body:has(.home-band) .feature-page-scope {
+  padding-block: 22px 36px;
+}
+body:has(.home-band) .feature-page-journal { align-items: stretch; }
+.feature-journal-main.feature-journal-latest {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+body:has(.home-band) .feature-page-journal .feature-journal-introduction,
+.feature-journal-latest .latest-issue-facts { margin-block: 0 !important; }
+body:has(.home-band) .feature-page-scope {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.feature-page-scope .feature-scope-grid,
+.feature-page-scope .feature-facts { margin-block: 0; }
+@media (min-width: 621px) {
+  .banner-story-image { height: clamp(148px, 13vw, 195px); }
+  .feature-page-scope .feature-scope-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 621px) {
+  .banner-cover-story { display: flex; flex-direction: column; }
+  .banner-cover-story > a { flex: 1; }
+  body:has(.home-band) .feature-page-journal .feature-journal-introduction {
+    font-size: clamp(14px, 1.15vw, 17px) !important;
+  }
+}
