@@ -201,13 +201,13 @@ body:has(.home-band) .feature-page-journal {
 }
 .feature-journal-main.feature-journal-latest { display: block; min-width: 0; }
 .banner-cover-story { min-width: 0; border-left: 1px solid #d8e1e7; padding-left: 20px; }
-.banner-story-image { display: block; width: auto; max-width: 100%; height: 144px; object-fit: contain; margin-bottom: 12px; }
+.banner-story-image { display: block; width: auto; max-width: 100%; height: clamp(210px, 22vw, 296px); object-fit: contain; margin: 0 auto 14px; }
 body:has(.home-band) .banner-cover-story h2 { font: bold clamp(16px,1.4vw,21px)/1.23 Georgia,serif; margin: 6px 0; }
 .banner-story-byline { font: 12px/1.45 Arial,sans-serif; color: #495e70; }
 @media (max-width: 620px) {
   body:has(.home-band) .feature-page-journal { grid-template-columns: 1fr; gap: 20px; }
   .banner-cover-story { border-left: 0; border-top: 1px solid #d8e1e7; padding: 16px 0 0; }
-  .banner-story-image { float: left; height: 96px; margin: 0 14px 5px 0; }
+  .banner-story-image { height: 190px; }
 }
 
 .journal-heading, .banner-cover-story { container-type: inline-size; }
@@ -221,9 +221,6 @@ body:has(.home-band) .banner-cover-story h2 {
   font: 600 clamp(14px, 3.1cqi, 16px)/1.3 "Arial Narrow", Arial, sans-serif !important;
   letter-spacing: -.015em;
   text-wrap: balance;
-}
-@media (max-width: 620px) {
-  .banner-story-image { float: none; margin-bottom: 8px; }
 }
 .banner-cover-story #coverPaperLink {
   display: inline;
@@ -254,12 +251,11 @@ body:has(.home-band) .feature-page-scope {
 .feature-page-scope .feature-scope-grid,
 .feature-page-scope .feature-facts { margin-block: 0; }
 @media (min-width: 621px) {
-  .banner-story-image { height: clamp(148px, 13vw, 195px); }
   .feature-page-scope .feature-scope-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 621px) {
   .banner-cover-story { display: flex; flex-direction: column; }
-  .banner-cover-story > a { flex: 1; }
+  .banner-cover-story > a { display: grid; flex: 1; align-items: center; }
   body:has(.home-band) .feature-page-journal .feature-journal-introduction {
     font-size: clamp(14px, 1.15vw, 17px) !important;
   }
