@@ -37,13 +37,9 @@ let controller;onMounted(()=>{if(import.meta.env.VITE_API_BASE){controller=new A
                       <div class="feature-page feature-page-journal">
                         <div class="feature-journal-main feature-journal-latest">
                           <div class="journal-heading">
-                            <h1 class="feature-overview-title" id="reader-title">The first journal on Intelligent Control and Systems</h1>
-                            <p class="journal-founding">Founded in {{ foundingYear }}</p>
+                            <h1 class="feature-overview-title" id="reader-title">The First Technical Journal Specialized in Intelligent Control and Systems</h1>
                           </div>
-                          <p class="feature-journal-introduction">
-                            IJICS is an international, peer-reviewed journal publishing original research, reviews,
-                            communications, and scholarly perspectives in intelligent control and systems.
-                          </p>
+                          <p class="feature-journal-introduction">Founded in {{ foundingYear }} and hosted by the Chinese Association of Automation, <em>The International Journal of Intelligent Control and Systems</em> publishes peer-reviewed quarterly research advancing intelligent control theory, multi-agent collaboration, and complex autonomous systems.</p>
                           <dl class="latest-issue-facts" aria-label="Latest issue information">
                             <div><dt>Latest Issue</dt><dd id="latestIssueLabel">Volume 31, Issue 2 (2026)</dd></div>
                             <div><dt>Published</dt><dd id="latestIssueDate">25 June 2026</dd></div>

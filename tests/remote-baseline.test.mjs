@@ -13,8 +13,9 @@ test('homepage presents the founding year below its headline and emphasizes ICS'
   const $ = load(await fs.readFile('dist/index.html', 'utf8'));
   const heading = $('h1');
   assert.equal(heading.length, 1);
-  assert.equal(heading.text(), 'The first journal on Intelligent Control and Systems');
-  assert.equal(heading.next().text(), 'Founded in 1995');
+  assert.equal(heading.text(), 'The First Technical Journal Specialized in Intelligent Control and Systems');
+  assert.match($('.feature-journal-introduction').text(), /^Founded in 1995 and hosted by the Chinese Association of Automation,/);
+  assert.equal($('.feature-journal-introduction em').text(), 'The International Journal of Intelligent Control and Systems');
   for (const selector of ['.header-lockup .journal-wordmark', '.feature-identity-wordmark']) {
     const marks = $(selector);
     assert.ok(marks.length);
