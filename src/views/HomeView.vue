@@ -44,17 +44,15 @@ let controller;onMounted(()=>{if(import.meta.env.VITE_API_BASE){controller=new A
                             <div><dt>Latest Issue</dt><dd id="latestIssueLabel">Volume 31, Issue 2 (2026)</dd></div>
                             <div><dt>Published</dt><dd id="latestIssueDate">25 June 2026</dd></div>
                           </dl>
-                          <article class="cover-paper-summary" aria-labelledby="coverPaperLabel">
-                            <p class="cover-paper-label" id="coverPaperLabel">Cover Article</p>
-                            <h2><RouterLink id="coverPaperLink" to="/articles/364">{{coverArticle?.title}}</RouterLink></h2>
-                            <p class="cover-paper-authors" id="coverPaperAuthors">{{coverArticle?.authors.join(", ")}}</p>
-                            <p class="cover-paper-meta" id="coverPaperPages">Pages 124–136</p>
-                          </article>
                         </div>
-                        <RouterLink class="latest-cover" id="latestIssueCoverLink" aria-label="View Volume 31, Issue 2 (2026)" to="/issues/43">
-                          <span class="latest-cover-kicker">Latest Issue</span>
-                          <img id="latestIssueCover" src="https://static.cacpaper.com/ijics-journal/ijics/issue-cover/1784277938.417322.png" alt="Cover of Volume 31, Issue 2 (2026)" width="360" height="480">
-                        </RouterLink>
+                        <article class="banner-cover-story" aria-labelledby="coverPaperLabel">
+                          <RouterLink to="/articles/364" :aria-label="coverArticle?.title">
+                            <img class="banner-story-image" src="https://static.cacpaper.com/ijics-journal/ijics/issue-cover/1784277938.417322.png" alt="Volume 31, Issue 2 cover" width="360" height="480">
+                          </RouterLink>
+                          <p class="cover-paper-label" id="coverPaperLabel">Cover Article</p>
+                          <h2><RouterLink id="coverPaperLink" to="/articles/364">{{coverArticle?.title}}</RouterLink></h2>
+                          <p class="banner-story-byline">{{coverArticle?.authors.join(', ')}}</p>
+                        </article>
                       </div>
                     </div>
                   </article>
