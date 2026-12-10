@@ -238,8 +238,8 @@ body:has(.home-band) .feature-page-journal { align-items: stretch; }
 .feature-journal-main.feature-journal-latest {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: center;
+  gap: 18px;
 }
 body:has(.home-band) .feature-page-journal .feature-journal-introduction,
 .feature-journal-latest .latest-issue-facts { margin-block: 0 !important; }
@@ -258,7 +258,7 @@ body:has(.home-band) .feature-page-scope {
   .banner-cover-story { display: flex; flex-direction: column; }
   .banner-cover-story > a { display: block; }
   body:has(.home-band) .feature-page-journal .feature-journal-introduction {
-    font-size: clamp(14px, 1.15vw, 17px) !important;
+    font-size: clamp(16px, 1.35vw, 19px) !important;
   }
 }
 .journal-script-heading { display: block; width: 100%; height: auto; }

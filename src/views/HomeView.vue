@@ -37,7 +37,7 @@ let controller;onMounted(()=>{if(import.meta.env.VITE_API_BASE){controller=new A
                       <div class="feature-page feature-page-journal">
                         <div class="feature-journal-main feature-journal-latest">
                           <div class="journal-heading">
-                            <h1 class="feature-overview-title" id="reader-title"><span class="visually-hidden">The First Technical Journal Specialized in Intelligent Control and Systems</span><img class="journal-script-heading" :src="assetUrl('/assets/journal-heading-script.png')" width="2172" height="412" alt=""></h1>
+                            <h1 class="feature-overview-title" id="reader-title"><span class="visually-hidden">The First Technical Journal Specialized in Intelligent Control and Systems</span><img class="journal-script-heading" :src="assetUrl('/assets/journal-handlettered.png')" width="1400" height="199" alt=""></h1>
                           </div>
                           <p class="feature-journal-introduction">Founded in {{ foundingYear }} and hosted by the Chinese Association of Automation, <em>The International Journal of Intelligent Control and Systems</em> publishes peer-reviewed quarterly research advancing intelligent control theory, multi-agent collaboration, and complex autonomous systems.</p>
                           <dl class="latest-issue-facts" aria-label="Latest issue information">
