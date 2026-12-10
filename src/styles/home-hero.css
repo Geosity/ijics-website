@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Preserve the original identity rail and editorial page; adjust only their contents. */
 body:has(.home-band) .feature-carousel {
   overflow: clip;
@@ -213,7 +221,10 @@ body:has(.home-band) .banner-cover-story .cover-paper-label { margin: 0; }
 
 .journal-heading, .banner-cover-story { container-type: inline-size; }
 body:has(.home-band) .feature-page .feature-overview-title {
-  font-size: clamp(13px, 5cqi, 28px) !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  font-size: clamp(17px, 6.5cqi, 35px) !important;
   line-height: 1.18 !important;
 }
 body:has(.home-band) .banner-cover-story h2 {
@@ -260,8 +271,4 @@ body:has(.home-band) .feature-page-scope {
   body:has(.home-band) .feature-page-journal .feature-journal-introduction {
     font-size: clamp(16px, 1.35vw, 19px) !important;
   }
-}
-.journal-script-heading { display: block; width: 100%; height: auto; }
-@media (prefers-color-scheme: dark) {
-  .journal-script-heading { filter: brightness(0) invert(1); }
 }
