@@ -224,7 +224,7 @@ body:has(.home-band) .feature-page .feature-overview-title {
   font-family: "Instrument Serif", Georgia, serif !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
-  font-size: clamp(17px, 6.5cqi, 35px) !important;
+  font-size: clamp(19px, 7.65cqi, 40px) !important;
   line-height: 1.18 !important;
 }
 body:has(.home-band) .banner-cover-story h2 {
@@ -269,6 +269,6 @@ body:has(.home-band) .feature-page-scope {
   .banner-cover-story { display: flex; flex-direction: column; }
   .banner-cover-story > a { display: block; }
   body:has(.home-band) .feature-page-journal .feature-journal-introduction {
-    font-size: clamp(16px, 1.35vw, 19px) !important;
+    font-size: clamp(14px, 1.12vw, 16px) !important;
   }
 }
