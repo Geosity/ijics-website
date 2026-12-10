@@ -261,3 +261,7 @@ body:has(.home-band) .feature-page-scope {
     font-size: clamp(14px, 1.15vw, 17px) !important;
   }
 }
+.journal-script-heading { display: block; width: 100%; height: auto; }
+@media (prefers-color-scheme: dark) {
+  .journal-script-heading { filter: brightness(0) invert(1); }
+}
