@@ -79,6 +79,11 @@ body:has(.home-band) .feature-page .feature-overview-title {
   font-size: clamp(29px, 3.2vw, 46px) !important;
   line-height: 1.12 !important;
 }
+@media (prefers-color-scheme: dark) {
+  body:has(.home-band) .feature-page .feature-overview-title {
+    color: var(--ink);
+  }
+}
 body:has(.home-band) .feature-page .feature-journal-introduction {
   grid-column: 1;
   grid-row: 2;
